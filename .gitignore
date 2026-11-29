@@ -1,0 +1,20 @@
+# ADRs são locais (decisão do autor)
+docs/adr/
+
+# Rust
+target/
+
+# Node
+node_modules/
+dist/
+.pnpm-store/
+
+# Segredos e ambiente
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# HTML de arquitetura: local por enquanto (perguntar de novo ao usuário mais à frente)
+docs/architecture.html

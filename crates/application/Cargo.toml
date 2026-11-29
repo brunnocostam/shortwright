@@ -1,0 +1,13 @@
+[package]
+name = "shortwright-application"
+description = "Shortwright use cases and port traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+shortwright-domain = { path = "../domain" }
+
+[lints]
+workspace = true

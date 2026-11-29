@@ -1,0 +1,11 @@
+{
+  "name": "shortwright",
+  "private": true,
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "dev": "pnpm --filter @shortwright/desktop tauri dev",
+    "build": "pnpm --filter @shortwright/desktop tauri build",
+    "test": "cargo test --workspace && pnpm -r --if-present test",
+    "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && pnpm -r --if-present lint"
+  }
+}
