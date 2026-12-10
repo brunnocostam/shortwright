@@ -8,6 +8,8 @@ repository.workspace = true
 
 [dependencies]
 shortwright-domain = { path = "../domain" }
+async-trait.workspace = true
+thiserror.workspace = true
 
 [lints]
 workspace = true

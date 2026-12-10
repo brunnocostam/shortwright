@@ -1,0 +1,5 @@
+//! Driven adapters: implementations of the application ports that talk to
+//! the outside world (processes, files, HTTP, `SQLite`).
+
+pub mod claude_cli;
+pub mod process;
