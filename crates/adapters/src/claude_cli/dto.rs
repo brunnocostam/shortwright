@@ -36,6 +36,7 @@ pub struct ScriptPayload {
 pub struct SceneDto {
     pub kind: String,
     pub narration: String,
+    pub visual_query: String,
 }
 
 #[derive(Debug, Deserialize)]

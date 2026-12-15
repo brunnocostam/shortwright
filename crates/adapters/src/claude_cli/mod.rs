@@ -209,6 +209,7 @@ fn to_script(value: Value, request: &ScriptRequest) -> Result<Script, String> {
             Ok(Scene {
                 kind: SceneKind::new(scene.kind).map_err(|e| e.to_string())?,
                 narration: scene.narration,
+                visual_query: scene.visual_query,
             })
         })
         .collect::<Result<Vec<_>, String>>()?;

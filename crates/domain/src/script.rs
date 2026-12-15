@@ -32,6 +32,8 @@ impl SceneKind {
 pub struct Scene {
     pub kind: SceneKind,
     pub narration: String,
+    /// Keywords to find the scene's image, e.g. `Grêmio Náutico Aflitos 2005`.
+    pub visual_query: String,
 }
 
 /// An `http(s)` URL a fact in the script can be checked against.
@@ -128,6 +130,7 @@ mod tests {
         Scene {
             kind: SceneKind::new("TitleCard").unwrap(),
             narration: narration.to_owned(),
+            visual_query: String::new(),
         }
     }
 

@@ -346,6 +346,7 @@ mod tests {
             vec![Scene {
                 kind: SceneKind::new("TitleCard").unwrap(),
                 narration: "palavra ".repeat(words),
+                visual_query: String::new(),
             }],
             sources,
         )

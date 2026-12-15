@@ -47,9 +47,10 @@ pub fn script_schema(scene_kinds: &[String]) -> Value {
                     "type": "object",
                     "properties": {
                         "kind": { "type": "string", "enum": scene_kinds },
-                        "narration": { "type": "string" }
+                        "narration": { "type": "string" },
+                        "visual_query": { "type": "string" }
                     },
-                    "required": ["kind", "narration"],
+                    "required": ["kind", "narration", "visual_query"],
                     "additionalProperties": false
                 }
             },
@@ -122,6 +123,9 @@ pub fn script_prompt(request: &ScriptRequest, previous_error: Option<&str>) -> S
          - Hook plus all scene narrations must stay under {max_words} words \
          (about {max_secs} seconds of narration).\n\
          - Split the story into scenes. Use only these scene kinds: {kinds}.\n\
+         - For each scene, give visual_query: 2 to 6 keywords to find a real \
+         photo of what the scene shows on Wikimedia Commons (people, clubs, \
+         stadiums, places, years). Use proper names, not abstract ideas.\n\
          - Never invent quotes. If unsure about a detail, leave it out.",
         channel = brief.channel_name,
         locale = brief.locale.as_str(),

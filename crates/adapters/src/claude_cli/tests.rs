@@ -70,8 +70,8 @@ fn valid_script_payload() -> Value {
     json!({
         "hook": "Em 2005, o Grêmio jogou com sete homens e subiu.",
         "scenes": [
-            { "kind": "TitleCard", "narration": "A Batalha dos Aflitos." },
-            { "kind": "Photo", "narration": "Quatro expulsões e um pênalti contra." }
+            { "kind": "TitleCard", "narration": "A Batalha dos Aflitos.", "visual_query": "Estádio dos Aflitos Recife" },
+            { "kind": "Photo", "narration": "Quatro expulsões e um pênalti contra.", "visual_query": "Grêmio Náutico 2005" }
         ],
         "sources": [
             { "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Aflitos", "title": "Wikipedia" }
@@ -164,6 +164,10 @@ async fn maps_structured_output_into_a_domain_script_with_usage() {
     );
     assert_eq!(written.value.scenes().len(), 2);
     assert_eq!(written.value.scenes()[1].kind.as_str(), "Photo");
+    assert_eq!(
+        written.value.scenes()[1].visual_query,
+        "Grêmio Náutico 2005"
+    );
     assert_eq!(
         written.value.sources()[0].url.as_str(),
         "https://pt.wikipedia.org/wiki/Batalha_dos_Aflitos"

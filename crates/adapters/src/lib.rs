@@ -3,4 +3,6 @@
 
 pub mod claude_cli;
 pub mod edge_tts;
+pub mod http;
 pub mod process;
+pub mod wikimedia;
