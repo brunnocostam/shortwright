@@ -35,4 +35,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r --if-present test
+      - run: pnpm --filter @shortwright/renderer typecheck
       - run: pnpm --filter @shortwright/desktop build

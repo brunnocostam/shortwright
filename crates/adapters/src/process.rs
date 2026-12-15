@@ -14,6 +14,8 @@ pub struct Invocation {
     pub program: PathBuf,
     pub args: Vec<String>,
     pub env: Vec<(String, String)>,
+    /// Working directory; `None` inherits the app's.
+    pub cwd: Option<PathBuf>,
     pub timeout: Duration,
 }
 
@@ -49,7 +51,11 @@ pub struct TokioCommandRunner;
 #[async_trait]
 impl CommandRunner for TokioCommandRunner {
     async fn run(&self, invocation: &Invocation) -> Result<RunOutput, RunError> {
-        let child = tokio::process::Command::new(&invocation.program)
+        let mut command = tokio::process::Command::new(&invocation.program);
+        if let Some(cwd) = &invocation.cwd {
+            command.current_dir(cwd);
+        }
+        let child = command
             .args(&invocation.args)
             .envs(invocation.env.iter().map(|(k, v)| (k, v)))
             .stdin(Stdio::null())

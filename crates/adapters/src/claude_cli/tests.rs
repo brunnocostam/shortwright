@@ -1,11 +1,8 @@
 //! Unit tests for the Claude CLI adapter, using a fake process runner.
 #![allow(clippy::unnecessary_wraps)] // helpers mirror the runner's Result signature
 
-use std::collections::VecDeque;
-use std::sync::Mutex;
 use std::time::Duration;
 
-use async_trait::async_trait;
 use serde_json::{Value, json};
 use shortwright_application::ports::{
     IdeaRequest, ScriptRequest, ScriptWriter, ScriptWriterError, WriterBrief,
@@ -13,39 +10,8 @@ use shortwright_application::ports::{
 use shortwright_domain::Locale;
 
 use super::{ClaudeCliConfig, ClaudeCliScriptWriter};
-use crate::process::{CommandRunner, Invocation, RunError, RunOutput};
-
-/// Fake runner: returns queued results and records every invocation.
-#[derive(Default)]
-struct FakeRunner {
-    responses: Mutex<VecDeque<Result<RunOutput, RunError>>>,
-    calls: Mutex<Vec<Invocation>>,
-}
-
-impl FakeRunner {
-    fn with(responses: Vec<Result<RunOutput, RunError>>) -> Self {
-        Self {
-            responses: Mutex::new(responses.into()),
-            calls: Mutex::default(),
-        }
-    }
-
-    fn calls(&self) -> Vec<Invocation> {
-        self.calls.lock().unwrap().clone()
-    }
-}
-
-#[async_trait]
-impl CommandRunner for FakeRunner {
-    async fn run(&self, invocation: &Invocation) -> Result<RunOutput, RunError> {
-        self.calls.lock().unwrap().push(invocation.clone());
-        self.responses
-            .lock()
-            .unwrap()
-            .pop_front()
-            .expect("unexpected extra invocation")
-    }
-}
+use crate::process::{Invocation, RunError, RunOutput};
+use crate::test_support::FakeRunner;
 
 fn ok_stdout(envelope: &Value) -> Result<RunOutput, RunError> {
     Ok(RunOutput {

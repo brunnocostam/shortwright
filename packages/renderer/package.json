@@ -1,0 +1,25 @@
+{
+  "name": "@shortwright/renderer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Remotion project that turns narration + images + word timings into a vertical Short",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Short",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/*.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19.1.8",
+    "typescript": "~6.0.3"
+  }
+}

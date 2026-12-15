@@ -107,6 +107,7 @@ impl<R: CommandRunner> ClaudeCliScriptWriter<R> {
                 "CLAUDE_CONFIG_DIR".to_owned(),
                 self.config.config_dir.to_string_lossy().into_owned(),
             )],
+            cwd: None,
             timeout: self.config.timeout,
         }
     }

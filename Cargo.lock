@@ -3898,6 +3898,7 @@ dependencies = [
  "serde_json",
  "shortwright-application",
  "shortwright-domain",
+ "tempfile",
  "thiserror 2.0.21",
  "tokio",
 ]
