@@ -103,10 +103,16 @@ impl Script {
         &self.sources
     }
 
+    /// The texts to narrate, in order: the hook, then each scene's narration.
+    /// Segment `0` is the hook and segment `i + 1` is scene `i`.
+    pub fn narration_segments(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.hook.as_str()).chain(self.scenes.iter().map(|s| s.narration.as_str()))
+    }
+
     /// Narration length estimated from the word count of hook + scenes.
     pub fn estimated_duration(&self) -> Duration {
-        let words = std::iter::once(self.hook.as_str())
-            .chain(self.scenes.iter().map(|s| s.narration.as_str()))
+        let words = self
+            .narration_segments()
             .map(|text| text.split_whitespace().count())
             .sum::<usize>();
         #[allow(clippy::cast_precision_loss)] // word counts are far below 2^52
@@ -179,5 +185,14 @@ mod tests {
         )
         .unwrap();
         assert_eq!(script.estimated_duration(), Duration::from_secs(10));
+    }
+
+    #[test]
+    fn narration_segments_are_hook_then_scenes_in_order() {
+        let script = Script::new("Hook", vec![scene("First"), scene("Second")], vec![]).unwrap();
+        assert_eq!(
+            script.narration_segments().collect::<Vec<_>>(),
+            vec!["Hook", "First", "Second"]
+        );
     }
 }

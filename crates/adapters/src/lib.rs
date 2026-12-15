@@ -2,4 +2,5 @@
 //! the outside world (processes, files, HTTP, `SQLite`).
 
 pub mod claude_cli;
+pub mod edge_tts;
 pub mod process;
